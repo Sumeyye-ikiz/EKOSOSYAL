@@ -1,0 +1,284 @@
+/* style.css */
+
+/* Genel Sıfırlama ve Fontlar */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    background-color: #f4f8f7; /* Hafif bir açık gri */
+    color: #333;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ====================================
+   1. NAVİGASYON (MENÜ) STİLİ
+   ==================================== */
+.main-header {
+    background-color: #1a5319; /* Koyu Orman Yeşili */
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: fixed; /* Menünün yukarıda sabit kalmasını sağlar */
+    top: 0;
+    left:0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: #dbe4c6; /* Açık yeşil vurgu */
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-weight: 500;
+    padding: 10px 0;
+    transition: color 0.3s, border-bottom 0.3s;
+    border-bottom: 2px solid transparent; /* Alttan çizgi efekti için */
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #a3c48a; /* Açık yeşil hover rengi */
+    border-bottom: 2px solid #a3c48a;
+}
+
+/* Giriş/Kayıt (CTA) Butonu */
+.cta-button {
+    color: white !important;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.2s;
+    border-bottom: none !important;
+}
+
+.cta-button:hover {
+    background-color: #429439;
+    transform: translateY(-2px);
+}
+
+.highlight-link {
+    color: #ffb800 !important; /* Sorun Bildir için sarı vurgu */
+}
+
+/* Mobil Menü */
+.menu-toggle {
+    display: none; /* Masaüstünde gizle */
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5em;
+    cursor: pointer;
+}
+
+/* ====================================
+   2. ANA SAYFA BÖLÜMLERİ STİLİ
+   ==================================== */
+
+/* HERO BÖLÜMÜ (BANNER) */
+.hero-section {
+    /* GÜNCEL YOL: Resim artık img klasöründe */
+    background-image: url('../img/Anasayfa.png'); 
+    background-size: cover;
+    background-position: center;
+    height: 600px; /* Yüksekliğini ayarlayın */
+    display: flex;
+    align-items: center;
+    padding: 0 50px;
+    color: white;
+    position: relative;
+    margin-top: 80px; /* Sabit header için boşluk */
+}
+
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4); /* Opak siyah katman */
+    z-index: 1;
+}
+
+.hero-content {
+    z-index: 2;
+    max-width: 700px;
+}
+
+.hero-content h1 {
+    font-size: 3.5em;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-content p {
+    font-size: 1.3em;
+    margin-bottom: 30px;
+}
+
+.main-cta-btn {
+    display: inline-block;
+    background-color: #2a9d8f; /* Turkuaz tonu */
+    color: white;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.main-cta-btn:hover {
+    background-color: #264653; /* Daha koyu ton */
+}
+
+/* ÖZELLİK KARTLARI BÖLÜMÜ */
+.features-section {
+    display: flex;
+    justify-content: space-around;
+    padding: 60px 50px;
+    gap: 30px;
+    background-color: white;
+}
+
+.feature-card {
+    background-color: #eaf4d3; /* Açık pastel yeşil */
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    flex: 1;
+    min-width: 250px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.feature-card i {
+    font-size: 3em;
+    color: #40916c; /* Kart ikonu rengi */
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    margin-bottom: 10px;
+    font-size: 1.4em;
+    color: #1a5319;
+}
+
+.card-link {
+    display: block;
+    margin-top: 15px;
+    font-weight: 600;
+    color: #2a9d8f;
+}
+
+/* FOOTER */
+footer {
+    background-color: #1a5319;
+    color: #dbe4c6;
+    padding: 20px 40px; 
+    font-size: 0.9em;
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+footer p {
+    margin: 0 auto; 
+}
+
+.insta {
+    list-style: none;
+    margin: 0;
+    padding: 0; 
+}
+
+.insta img {
+    width: 30px;
+    height: auto;
+    display: block; 
+}
+
+
+/* ====================================
+   3. RESPONSIVE TASARIM (MOBİL UYUM)
+   ==================================== */
+@media (max-width: 900px) {
+    .desktop-nav {
+        display: none; /* Masaüstü menüyü gizle */
+    }
+
+    .menu-toggle {
+        display: block; /* Mobil menü butonunu göster */
+    }
+
+    /* Mobil Menü Açıkken Görünüm */
+    .desktop-nav.active {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 60px; /* Header yüksekliği kadar aşağı */
+        left: 0;
+        width: 100%;
+        background-color: #1a5319;
+        padding: 20px 0;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .nav-links li {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .nav-links a {
+        display: block;
+        padding: 10px 0;
+    }
+    
+    .main-header {
+        padding: 15px 25px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.5em;
+    }
+
+    .features-section {
+        flex-direction: column; /* Kartları alt alta dizer */
+        padding: 40px 25px;
+    }
+
+    .feature-card {
+        min-width: 100%;
+    }
+}
